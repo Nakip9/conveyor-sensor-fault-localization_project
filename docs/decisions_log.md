@@ -243,3 +243,15 @@ Status: RECORDED.
 
 U-4: Product count after injection was not recorded for runs 02 to 07. The "about 80 products" figure for run04 is an estimate.
 Status: RECORDED.
+---
+
+## 11. English-article project (started 2026-12-08)
+
+D-REPRO-1 (2026-12-08): Baseline freeze and reproducibility refactor (MASTER_PLAN step S0, part F1). (a) Git tag v0.9-baseline marks the repository exactly as received (commit e7d7ead), before any change. (b) On branch s0-reproducibility: methods.simulate gets a parameter scans (default 3000, so every earlier result is unchanged); the assignment methods.SCANS = 50000 in false_alarm.py is removed. (c) New src/make_results.py is the only writer of results/results.json; Makefile (make reproduce, make test), tests/test_baseline.py and requirements-dev.txt added. (d) Result files regenerated; the only differences from the stored files are CSV line endings (CRLF to LF) and one stale header line in b2_check_output.txt ("revision 7" in the stored file, "revision 8" in the code). No number changed.
+Status: PROPOSAL (comes from the master plan; applied on a branch only). The author approves before merging into main.
+
+D-REPRO-2 (2026-12-08): Retrospective status of later analyses. The B0 baseline (sensor-local alarms only) and the all-injection-phase comparison were first seen in the master plan, before their entries below were written. Entries D-B0-* and D-SWEEP-2 are therefore POST HOC and must be reported in the paper as exploratory analyses, not as pre-registered. Only decisions written before a run (from the noise and tolerance experiments on) may be called pre-registered.
+Status: RECORDED.
+
+D-REPRO-3 (2026-12-08): Observation, no code change. b1_check.py and b2_check.py contain their own copies of the B1 and B2 logic, separate from methods.py. They act as an independent cross-check (both agree on the 8 recorded runs), but the copies can drift apart. Question for S2: keep both and add a test that compares them on all scenarios, or merge them.
+Status: OPEN.
