@@ -1,4 +1,4 @@
-B2 timer-based check (spec section 11, revision 7), tol = 0
+B2 timer-based check (spec section 11, revision 8), tol = 0
 ==========================================================================
 run01b  fault 0, sensor S1, injection 0
    no alarms

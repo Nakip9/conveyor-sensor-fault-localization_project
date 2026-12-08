@@ -1,0 +1,319 @@
+{
+  "_about": "Written only by src/make_results.py. Do not edit by hand.",
+  "every_moment_2_to_500": {
+    "moments": [
+      2,
+      500,
+      499
+    ],
+    "n_scenarios": 2994,
+    "stuck_OFF": {
+      "B1_correct": 1497,
+      "B2_correct": 1497,
+      "B3_ambiguous": 0,
+      "B3_correct": 1497,
+      "B3_issued": 1497,
+      "n": 1497
+    },
+    "stuck_ON": {
+      "B1_correct": 501,
+      "B2_correct": 1097,
+      "B3_ambiguous": 1196,
+      "B3_correct": 201,
+      "B3_issued": 301,
+      "n": 1497
+    },
+    "summary": {
+      "B1": {
+        "detected": 2994,
+        "ruleE": 1998,
+        "ruleE_off": 1497,
+        "ruleE_on": 501,
+        "ruleO": 996,
+        "ruleO_issued": 2994,
+        "zero_delay": 996
+      },
+      "B2": {
+        "detected": 2994,
+        "ruleE": 2594,
+        "ruleE_off": 1497,
+        "ruleE_on": 1097,
+        "ruleO": 1542,
+        "ruleO_issued": 1644,
+        "zero_delay": 549
+      },
+      "B3": {
+        "ambiguous": 1196,
+        "detected": 2994,
+        "ruleE": 1698,
+        "ruleE_correct_all": 1698,
+        "ruleE_issued": 1798,
+        "ruleE_on_correct": 201,
+        "ruleE_on_issued": 301,
+        "ruleO": 894,
+        "ruleO_issued": 894,
+        "zero_delay": 102
+      }
+    }
+  },
+  "healthy_runs": {
+    "3000": {
+      "B1_alarms": 0,
+      "B2_alarms": 0,
+      "B3_alarm": false,
+      "products": 6.0
+    },
+    "50000": {
+      "B1_alarms": 0,
+      "B2_alarms": 0,
+      "B3_alarm": false,
+      "products": 99.8
+    }
+  },
+  "main_grid_25_to_500_step25": {
+    "moments": [
+      25,
+      500,
+      20
+    ],
+    "n_scenarios": 120,
+    "stuck_OFF": {
+      "B1_correct": 60,
+      "B2_correct": 60,
+      "B3_ambiguous": 0,
+      "B3_correct": 60,
+      "B3_issued": 60,
+      "n": 60
+    },
+    "stuck_ON": {
+      "B1_correct": 22,
+      "B2_correct": 44,
+      "B3_ambiguous": 46,
+      "B3_correct": 10,
+      "B3_issued": 14,
+      "n": 60
+    },
+    "summary": {
+      "B1": {
+        "detected": 120,
+        "ruleE": 82,
+        "ruleE_off": 60,
+        "ruleE_on": 22,
+        "ruleO": 38,
+        "ruleO_issued": 120,
+        "zero_delay": 38
+      },
+      "B2": {
+        "detected": 120,
+        "ruleE": 104,
+        "ruleE_off": 60,
+        "ruleE_on": 44,
+        "ruleO": 57,
+        "ruleO_issued": 63,
+        "zero_delay": 21
+      },
+      "B3": {
+        "ambiguous": 46,
+        "detected": 120,
+        "ruleE": 70,
+        "ruleE_correct_all": 70,
+        "ruleE_issued": 74,
+        "ruleE_on_correct": 10,
+        "ruleE_on_issued": 14,
+        "ruleO": 32,
+        "ruleO_issued": 32,
+        "zero_delay": 6
+      }
+    }
+  },
+  "main_grid_b3_wrong_commits": [
+    [
+      2,
+      "ON",
+      50
+    ],
+    [
+      2,
+      "ON",
+      75
+    ],
+    [
+      3,
+      "ON",
+      250
+    ],
+    [
+      3,
+      "ON",
+      275
+    ]
+  ],
+  "main_grid_delays_scans": {
+    "B1_OFF": {
+      "from_visibility": {
+        "max": 676,
+        "median": 200.0,
+        "min": 101
+      },
+      "max": 676,
+      "median": 401.0,
+      "min": 101,
+      "n_gt0": 60,
+      "n_zero": 0
+    },
+    "B1_ON": {
+      "from_visibility": {
+        "max": 350,
+        "median": 0.0,
+        "min": 0
+      },
+      "max": 350,
+      "median": 200.0,
+      "min": 51,
+      "n_gt0": 22,
+      "n_zero": 38
+    },
+    "B2_OFF": {
+      "from_visibility": {
+        "max": 502,
+        "median": 1.0,
+        "min": 0
+      },
+      "max": 527,
+      "median": 251,
+      "min": 1,
+      "n_gt0": 57,
+      "n_zero": 3
+    },
+    "B2_ON": {
+      "from_visibility": {
+        "max": 51,
+        "median": 50.0,
+        "min": 0
+      },
+      "max": 51,
+      "median": 51.0,
+      "min": 1,
+      "n_gt0": 42,
+      "n_zero": 18
+    },
+    "B3_OFF": {
+      "max": 676,
+      "median": 425.5,
+      "min": 101,
+      "n_gt0": 60,
+      "n_zero": 0
+    },
+    "B3_ON": {
+      "max": 350,
+      "median": 51.0,
+      "min": 25,
+      "n_gt0": 54,
+      "n_zero": 6
+    }
+  },
+  "meta": {
+    "git_commit": "e7d7ead0538574e6e8abeab0299cd567830b1f7d",
+    "plant": {
+      "GAP31_NOM": 51,
+      "GAP_NOM": 200,
+      "ON_NOM": 50,
+      "nominal_edges": {
+        "F": [
+          100,
+          300,
+          500
+        ],
+        "R": [
+          50,
+          250,
+          450
+        ]
+      },
+      "product_period_scans": 501
+    },
+    "python": "3.12.3",
+    "source_sha256": {
+      "b1_check.py": "f662aa521b049f1767a2fb8761af2d7ca8d1335cc7abe21c09799eb6e03c7292",
+      "b2_check.py": "39d00a883f5e6213c8ef8a55576ced2892a129b9849ccde80db60c7529378d04",
+      "b3_sweep.py": "ccb01318b8fc04f889388039afeee95b55596a18f507237273bb76fa17094e80",
+      "extra_snapshot_checks.py": "3be52c7a202f537765b559127bef17f09f036027e014ae957a081dfe89c4541c",
+      "false_alarm.py": "6c7b647aebd4bd1994fa017f9c7340dc4583e404b74ca21a5c42dfeb31d0356c",
+      "make_results.py": "b90dbfb0b9285a7f063451f3c551da94c78d506b6b22e7b8a632be994d1a3b51",
+      "methods.py": "24a53262a9b8f40039951833a82039fdccab40ca1c673c94c9fcb9cb6de5b1f9",
+      "mirror.py": "330dd0a9103aacefd7ada6bb8c84c7cdbf9315c4f198f19dd8660db5a487e445",
+      "reproduce_paper.py": "519d96acfdc0a866cae2bdb74dbd671b4860be53a80bfb03c5f5d9b0c8927afc"
+    }
+  },
+  "methods_selftest": {
+    "failures": 0,
+    "runs": 8
+  },
+  "mirror_vs_codesys": {
+    "failures": 0,
+    "field_checks": 63,
+    "snapshots": 12
+  },
+  "reproduce_paper": {
+    "checks": 57,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 57
+  },
+  "shifted_grid_13_to_488_step25": {
+    "moments": [
+      13,
+      488,
+      20
+    ],
+    "n_scenarios": 120,
+    "stuck_OFF": {
+      "B1_correct": 60,
+      "B2_correct": 60,
+      "B3_ambiguous": 0,
+      "B3_correct": 60,
+      "B3_issued": 60,
+      "n": 60
+    },
+    "stuck_ON": {
+      "B1_correct": 20,
+      "B2_correct": 44,
+      "B3_ambiguous": 48,
+      "B3_correct": 8,
+      "B3_issued": 12,
+      "n": 60
+    },
+    "summary": {
+      "B1": {
+        "detected": 120,
+        "ruleE": 80,
+        "ruleE_off": 60,
+        "ruleE_on": 20,
+        "ruleO": 40,
+        "ruleO_issued": 120,
+        "zero_delay": 40
+      },
+      "B2": {
+        "detected": 120,
+        "ruleE": 104,
+        "ruleE_off": 60,
+        "ruleE_on": 44,
+        "ruleO": 62,
+        "ruleO_issued": 66,
+        "zero_delay": 22
+      },
+      "B3": {
+        "ambiguous": 48,
+        "detected": 120,
+        "ruleE": 68,
+        "ruleE_correct_all": 68,
+        "ruleE_issued": 72,
+        "ruleE_on_correct": 8,
+        "ruleE_on_issued": 12,
+        "ruleO": 36,
+        "ruleO_issued": 36,
+        "zero_delay": 4
+      }
+    }
+  }
+}

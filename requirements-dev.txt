@@ -1,0 +1,3 @@
+# Runtime code uses the Python standard library only (see requirements.txt).
+# Development / testing:
+pytest>=8
