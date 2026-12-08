@@ -255,3 +255,54 @@ Status: RECORDED.
 
 D-REPRO-3 (2026-12-08): Observation, no code change. b1_check.py and b2_check.py contain their own copies of the B1 and B2 logic, separate from methods.py. They act as an independent cross-check (both agree on the 8 recorded runs), but the copies can drift apart. Question for S2: keep both and add a test that compares them on all scenarios, or merge them.
 Status: OPEN.
+
+---
+
+## 12. S1 pre-registration for the English article (drafted 2026-12-08)
+
+Rule: Group A entries are POST HOC (the idea and the prototype result were seen in the master plan before the entry was written); the paper must call them exploratory. Group B entries are pre-registered: written before any run of the experiment. All entries below stay PROPOSAL until the author writes "approved"; then a separate commit changes their status to AGREED with the date. No code of steps S2-S4 may be written or run before that.
+
+D-S1-1: Delegated parameter choices. On 2026-12-08 the author asked the assistant to decide the open parameters. Chosen values: (1) FA_max = 1 false alarm per 1000 products, about one per 84 minutes of continuous operation (one product = 501 scans = 5.01 s); (2) sweep range 2..501 with the two-period check (D-SWEEP-2, D-SWEEP-3); (3) speed experiment skipped for now; (4) physical justification of the noise ranges still has to be supplied by the author [AUTHOR ACTION]; (5) no extra comparator (B2 with local-alarm priority) unless the supervisor asks. The author may change any of these before S2 code is written, by a new dated entry.
+Status: DELEGATED.
+
+### Group A: post hoc (exploratory)
+
+D-B0-1: Baseline B0 (sensor-local watchdog) raises only the alarms of B2 that involve one sensor: ON_LONG_k, ON_SHORT_k, MISSING_R1, MISSING_R2, MISSING_R3. Definitions, nominal times and tolerance are exactly those of B2 (D-B2-1 to D-B2-5, tol = 0 in the ideal model). B0 is not claimed as a new method; it is B2 without its two-sensor alarms.
+Status: PROPOSAL. POST HOC (first seen in the master plan).
+
+D-B0-2: GAP12, GAP23 and GAP31 are excluded from B0, because each compares two sensors and therefore blames a sensor through an inference, not through that sensor's own signal.
+Status: PROPOSAL. POST HOC.
+
+D-B0-3: B0 uses the first alarm of each run only (as D-B1-3, D-B2-4). Suspect sensor by Rule E (the sensor owning the wrong ON duration or the missing edge). Rule O is not defined for MISSING alarms and is not reported for B0. Detection delay is measured from injection and from first visibility, as in D-LOG-3.
+Status: PROPOSAL. POST HOC.
+
+D-SWEEP-2: Primary grid of the all-phase sweep = every injection scan t_f = 2, 3, …, 501 (500 values; one full product period of 501 scans; 3 sensors × 2 fault levels = 3000 scenarios). t_f = 1 is excluded because edge detection needs a previous scan. The earlier grid 2…500 (1497 scenarios per fault level) and the 20-point grid stay as secondary comparisons. Reason for 501: the earlier grid left out one phase of the period.
+Status: PROPOSAL. POST HOC (the 2…500 sweep was already run; the extension to 501 was suggested by the plan).
+
+D-SWEEP-3: The claim "the system is periodic with period 501, so one period is enough" is NOT assumed. The algorithms have a start-up transient (the first R1 of a run is not checked, D-B2-4; the first alarm may fall in the second product). Therefore a check is registered: repeat the sweep for t_f = 2…1002 (two periods) and report, for each algorithm and fault level, whether the correct/incorrect outcome at t_f and t_f + 501 is the same. Any difference is reported and explained, not removed.
+Status: PROPOSAL. Pre-registered as a check (result unknown).
+
+D-ORACLE-1: The oracle diagnoser (S3) keeps all hypotheses (sensor k, level φ, start time t_f) plus "healthy" that are consistent with the observed signals up to the current scan; the healthy phase is known. It reports t_det (first scan where "healthy" is eliminated) and t_loc (first scan where all surviving faulty hypotheses name the same sensor). Delay is split into a physical part (fault not yet visible, t_vis − t_f) and an algorithmic part (t_alarm − t_vis). In the ideal model the prototype gave t_loc = t_vis in 120/120 scenarios, so this result is POST HOC and is reported as a benchmark, not as a finding. The oracle becomes informative only under timing deviations (see D-ORACLE-2).
+Status: PROPOSAL. POST HOC for the ideal model.
+
+### Group B: pre-registered (before any noise run)
+
+D-NOISE-1: Tolerance τ (scans) is added to B0 and B2; default τ = 0. Definitions: ON_LONG at start + ON_NOM + τ + 1; ON_SHORT if the ON duration is < ON_NOM − τ; a gap alarm (GAP12/23/31) if |elapsed − nominal| > τ; MISSING_R2/R3 at nominal + τ + 1; GAP31 and MISSING_R1 windows are widened by the known maximum extra gap G_max between products. B1 has no timers and is unchanged. **Acceptance test for the code change, fixed now:** with τ = 0 and no noise, results.json must be unchanged (all baseline numbers identical). If it is not, the change is rejected.
+Status: PROPOSAL. Pre-registered.
+
+D-NOISE-2: Noise model and levels (Python mirror only; CODESYS verification covers the ideal model). Primary experiment: τ ∈ {0, 1, 2, 3, 5, 8, 12, 20} × edge jitter σ_j ∈ {0, 0.5, 1, 2, 4} scans (40 cells). Secondary, one factor at a time with τ = 0 and τ = best primary value: speed variation σ_v ∈ {0, 1 %, 3 %}; sensor delay d_k ∈ {0, 1, 3} scans; random extra gap G ∈ {0, 10, 50} scans. Three combined settings: *weak* (σ_j 0.5, σ_v 0, d 0, G 0), *realistic* (σ_j 1, σ_v 1 %, d 1, G 10), *strong* (σ_j 2, σ_v 3 %, d 3, G 50). **Dropped:** the "scan time T" factor — by D-PLANT-2 it enters only through v·T and duplicates the speed experiment. One scan = 10 ms = 2 mm at 200 mm/s, so σ_j = 1 scan = 10 ms. The physical justification of these ranges (sensor datasheets, PLC input-filter times) must be supplied and cited by the author before the results are interpreted. **[AUTHOR ACTION] [VERIFY]**
+Status: PROPOSAL. Pre-registered.
+
+D-NOISE-3: Protocol. Healthy runs: ≥ 10 000 products per configuration; false alarms reported per 1000 products with a Wilson 95 % interval. Faulty runs: ≥ 500 per (sensor × level × configuration), t_f uniform over the product period; random seeds fixed in a file committed before the runs (base seed 20261208, one seed per configuration index). Paired comparisons between algorithms on identical runs: exact McNemar test. Delay: median with bootstrap 95 % interval (10 000 resamples). With 40 cells, only the headline claim of D-NOISE-4 is tested formally; the rest are reported as estimates with intervals, not filtered by p-values.
+Status: PROPOSAL. Pre-registered.
+
+D-NOISE-4: Decision rule for the story (set before any noise result exists). FA_max, the largest acceptable false-alarm rate, is set to 1 per 1000 products (value chosen by the assistant on delegation, see D-S1-1; the author may veto it before S2 code is written) (≈ one false alarm per 84 minutes of continuous operation, since one product = 501 scans = 5.01 s). "B0 dominates in a cell" means: its false-alarm rate ≤ FA_max, its stuck-ON isolation accuracy ≥ 99 %, and it is not worse than B1 or B2 on stuck-ON isolation (McNemar). Branch 1 (Part D tree): B0 dominates in the *realistic* setting for at least one τ. Branch 2 (trade-off): in the *realistic* setting no τ gives FA ≤ FA_max with isolation ≥ 99 %, or B2/B1 beat B0. Branch 3 (mixed): anything else. The branch is chosen by this rule, then discussed with the supervisor in S5; the rule is not changed after the results.
+Status: PROPOSAL. Pre-registered. FA_max is DELEGATED (D-S1-1).
+
+D-NOISE-5: Closes the open noise/plant decisions: D-PLANT-2 → resolved by dropping the T factor (D-NOISE-2). D-PLANT-7 (delayed fault) → replaced by the sensor-delay factor d_k, no change to the CODESYS plant. D-PLANT-5 and D-PLANT-6 (speed tests) → NOT in the primary study; skipped for now (delegated choice, D-S1-1); may be reopened later with a new entry if time permits.
+Status: PROPOSAL.
+
+D-SCOPE-1: Claims policy. (1) No claim of a new diagnostic algorithm. (2) No claim of "PLC-level" validation unless the algorithms run in CODESYS and the hold-out check of S6 is done; otherwise the paper is a *simulation study*. (3) Group A analyses are labelled exploratory in the text. (4) No priority claim ("for the first time") without the extended, documented literature search of S7.
+Status: PROPOSAL.
+
+Not written yet on purpose: D-ORACLE-2 (before S4), D-HOLD-1 (in S6, before any CODESYS run).
